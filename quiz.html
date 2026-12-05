@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="低压电工题库：158 道日常练习题 + 30 道模考专用题，支持考点练习、10 题快测、错题重练和 100 题模拟考试，自动评分与解析。">
+  <title>题库练习 · 电工学堂</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#101b2d">
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="quiz">
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="index.html" aria-label="电工学堂首页">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4.5 13H11l-1 9 8.5-11H12l1-9Z"/></svg></span>
+        <span class="brand-text"><strong>电工学堂</strong><small>LOW VOLTAGE LAB</small></span>
+      </a>
+      <nav class="nav-links">
+        <a data-nav="home" href="index.html">首页</a>
+        <a data-nav="course" href="course.html">系统课程</a>
+        <a data-nav="quiz" href="quiz.html">题库练习</a>
+        <a data-nav="practical" href="practical.html">实操通关</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary nav-cta" href="quiz.html?start=exam">模拟考试 <svg class="icon icon-sm"><use data-icon="arrow-right"></use></svg></a>
+        <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false"><svg class="icon"><use data-icon="menu"></use></svg></button>
+      </div>
+    </div>
+    <div class="mobile-nav">
+      <a data-nav="home" href="index.html">首页 <svg class="icon icon-sm"><use data-icon="chevron-right"></use></svg></a>
+      <a data-nav="course" href="course.html">系统课程 <svg class="icon icon-sm"><use data-icon="chevron-right"></use></svg></a>
+      <a data-nav="quiz" href="quiz.html">题库练习 <svg class="icon icon-sm"><use data-icon="chevron-right"></use></svg></a>
+      <a data-nav="practical" href="practical.html">实操通关 <svg class="icon icon-sm"><use data-icon="chevron-right"></use></svg></a>
+      <a class="btn btn-primary" href="quiz.html?start=exam">开始模拟考试</a>
+    </div>
+  </header>
+
+  <main class="quiz-page">
+    <!-- 题库首页 -->
+    <div id="quizLanding">
+      <section class="page-hero">
+        <div class="wrap">
+          <div class="crumbs"><a href="index.html">首页</a><svg class="icon icon-sm"><use data-icon="chevron-right"></use></svg><span>题库练习</span></div>
+          <h1>刷题，是把知识<br>变成分数的最短路径</h1>
+          <p class="lead">158 道日常练习题 + 30 道模考专用题，全部带解析和依据。可以按考点慢慢练，也可以直接上本站 100 题模拟卷；模考专用题不进入日常练习。</p>
+          <div class="quiz-hero-stats">
+            <div class="qhs"><strong data-count="practice-num">152</strong><span>日常练习题</span></div>
+            <div class="qhs"><strong data-count="exam-num">30</strong><span>模考专用题</span></div>
+            <div class="qhs"><strong id="heroAccuracy">--</strong><span>我的正确率</span></div>
+            <div class="qhs"><strong id="heroBest">--</strong><span>模拟考最高分</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="quiz-main">
+        <div class="wrap">
+          <div class="quick-banner">
+            <div class="quick-copy">
+              <span class="tag yellow">10 题 · 约 5 分钟</span>
+              <h2>先做一组快测，看看自己现在什么水平</h2>
+              <p>随机抽 10 道日常题，答完立即看得分、错题和解析。做完会自动收录错题。</p>
+            </div>
+            <button class="btn btn-primary" type="button" data-mode="quick">开始 10 题快测 <svg class="icon icon-sm"><use data-icon="arrow-right"></use></svg></button>
+          </div>
+
+          <div class="mode-grid">
+            <button class="mode-card primary" data-mode="sequence" type="button">
+              <span class="mode-icon"><svg class="icon"><use data-icon="list"></use></svg></span>
+              <h3>顺序练习</h3>
+              <p>从第 1 题开始，按题库顺序完整过一遍，适合第一次系统刷题。</p>
+              <span class="mode-foot"><span data-count="practice">158 道日常题</span><svg class="icon"><use data-icon="arrow-right"></use></svg></span>
+            </button>
+            <button class="mode-card" data-mode="random" type="button">
+              <span class="mode-icon"><svg class="icon"><use data-icon="shuffle"></use></svg></span>
+              <h3>随机练习</h3>
+              <p>打乱顺序抽题，避免靠题号记答案，检验真实掌握程度。</p>
+              <span class="mode-foot"><span data-count="practice">158 道日常题</span><svg class="icon"><use data-icon="arrow-right"></use></svg></span>
+            </button>
+            <button class="mode-card" data-mode="exam" type="button">
+              <span class="mode-icon"><svg class="icon"><use data-icon="target"></use></svg></span>
+              <h3>模拟考试</h3>
+              <p>本站模拟：70 道判断 + 30 道单选，60 分钟；含 30 道模考专用题。不是官方考务安排。</p>
+              <span class="mode-foot"><span>100 题 · 60 分钟</span><svg class="icon"><use data-icon="arrow-right"></use></svg></span>
+            </button>
+            <button class="mode-card" data-mode="wrong" type="button">
+              <span class="mode-icon"><svg class="icon"><use data-icon="refresh"></use></svg></span>
+              <h3>错题重练</h3>
+              <p>只练做错过的题。答对后自动移出错题本，直到全部消灭。</p>
+              <span class="mode-foot"><span id="wrongModeCount">0 题 · 待复习</span><svg class="icon"><use data-icon="arrow-right"></use></svg></span>
+            </button>
+          </div>
+
+          <div class="quiz-version-note">
+            <span class="tag teal">2026-12 版</span>
+            题目标注“考点”和“依据版本”；“70 判断 + 30 单选 / 60 分钟”是本站模拟配置，不是官方考务安排。广东 2026-10-09 起新版实操题库要求总分和 K1～K4 单科均 ≥80，详见实操页。
+          </div>
+
+          <div class="two-col-quiz">
+            <div class="cat-panel">
+              <div class="side-title">
+                <h3>按章节练习</h3>
+                <span style="font-size:12px;color:var(--muted)">点击开始</span>
+              </div>
+              <div class="cat-list" id="catList"></div>
+
+              <div style="margin-top:30px">
+                <div class="side-title">
+                  <h3>最近模拟考试</h3>
+                  <a href="quiz.html?start=exam">再考一次 →</a>
+                </div>
+                <div id="examRecords"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="check-card" style="margin-bottom:14px">
+                <h3>你的学习数据 <span>本机记录</span></h3>
+                <div style="display:grid;gap:13px;margin-top:16px">
+                  <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--muted)">累计答题</span><strong id="statAnswered" style="font-family:var(--mono)">0 题</strong></div>
+                  <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--muted)">答对题数</span><strong id="statCorrect" style="font-family:var(--mono)">0 题</strong></div>
+                  <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--muted)">错题本</span><strong id="statWrong" style="font-family:var(--mono)">0 题</strong></div>
+                  <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--muted)">收藏</span><strong id="statFav" style="font-family:var(--mono)">0 题</strong></div>
+                </div>
+                <div class="check-progress" style="margin-top:16px"><i id="statBar"></i></div>
+                <p style="font-size:11px;color:var(--muted);margin-top:6px">正确率越接近 90%，上考场越稳。</p>
+              </div>
+              <div class="quiz-tip">
+                <b><svg class="icon icon-sm"><use data-icon="spark"></use></svg>刷题建议</b>
+                先按章节练，再做模拟卷。错题当天看一遍解析，第二天重做一次。不要只记答案，要弄清为什么。
+              </div>
+              <button class="btn btn-ghost btn-sm btn-block" id="favBtn" type="button" style="margin-top:12px">练习收藏题 <svg class="icon icon-sm"><use data-icon="star"></use></svg></button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 答题界面 -->
+    <div id="quizPractice" style="display:none">
+      <div class="quiz-topbar">
+        <div class="wrap quiz-topbar-row">
+          <button class="icon-btn" id="quitBtn" type="button" aria-label="退出练习"><svg class="icon"><use data-icon="arrow-left"></use></svg></button>
+          <div class="quiz-title"><strong id="quizTitle">顺序练习</strong><span class="tag" id="quizTypeTag">练习模式</span></div>
+          <div class="quiz-timer" id="quizTimer" style="display:none"><svg class="icon icon-sm"><use data-icon="clock"></use></svg><span id="timerText">60:00</span></div>
+          <button class="btn btn-dark btn-sm" id="submitExamBtn" type="button" style="display:none">交卷</button>
+        </div>
+        <div class="quiz-progress"><i id="quizProgressBar"></i></div>
+      </div>
+
+      <div class="quiz-body">
+        <div class="wrap quiz-layout">
+          <div>
+            <div class="q-card" id="qCard"></div>
+          </div>
+          <aside class="q-side">
+            <div class="sheet-card">
+              <div class="sheet-head"><h4>答题卡</h4><span id="sheetCount">0 / 0</span></div>
+              <div class="sheet-grid" id="sheetGrid"></div>
+              <div class="sheet-legend" id="sheetLegend">
+                <span><i style="background:var(--teal-soft);border-color:#a9d6cc"></i>答对</span>
+                <span><i style="background:#f8dcd9;border-color:#e8b4ad"></i>答错</span>
+                <span><i style="background:var(--ink);border-color:var(--ink)"></i>当前</span>
+              </div>
+            </div>
+            <div class="quiz-tip" id="sideTip">
+              <b><svg class="icon icon-sm"><use data-icon="info"></use></svg>练习提示</b>
+              先自己选，再提交看解析。答错会自动进入错题本，答对则移出。
+            </div>
+            <button class="quiz-exit" id="exitBottom" type="button">退出本轮答题</button>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <!-- 结果页 -->
+    <div id="quizResult" style="display:none"></div>
+  </main>
+
+  <footer class="site-footer" id="siteFooter">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4.5 13H11l-1 9 8.5-11H12l1-9Z"/></svg></span>
+            <span class="brand-text"><strong>电工学堂</strong><small>LOW VOLTAGE LAB</small></span>
+          </a>
+          <p>一个为零基础备考低压电工证的人准备的学习站。把知识讲明白，把安全讲透彻。</p>
+          <div class="seal" style="margin-top:14px"><i></i>学习进度仅保存在本机</div>
+        </div>
+        <div class="footer-col">
+          <h4>学习</h4>
+          <a href="course.html">系统课程</a>
+          <a href="lesson.html?id=l1">第一课</a>
+          <a href="course.html#m7">考前冲刺</a>
+        </div>
+        <div class="footer-col">
+          <h4>练习</h4>
+          <a href="quiz.html">题库首页</a>
+          <a href="quiz.html?start=exam">模拟考试</a>
+          <a href="quiz.html?mode=wrong">错题重练</a>
+        </div>
+        <div class="footer-col">
+          <h4>实操</h4>
+          <a href="practical.html">四大科目</a>
+          <a href="practical.html#firstaid">触电急救</a>
+          <a href="practical.html#checklist">考前清单</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> 电工学堂 · 内容版本 2026-12 · 学习辅助资料，不替代官方培训</span>
+        <span>依据 59 号文、19 号令及广东现行说明；具体以当地应急管理部门/考点通知为准</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-mask" id="modalMask">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h3 id="modalTitle">确认交卷？</h3>
+      <p id="modalText">还有 0 道题未作答。</p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="modalCancel" type="button">取消</button>
+        <button class="btn btn-primary" id="modalConfirm" type="button">确认交卷</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/questions.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/quiz.js"></script>
+</body>
+</html>

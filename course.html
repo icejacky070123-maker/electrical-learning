@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="低压电工系统课程：28 节课，覆盖电工基础知识、安全用电、工具仪表、线路照明、低压电器、电机控制和法规急救。">
+  <title>系统课程 · 电工学堂</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#101b2d">
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="course">
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="index.html" aria-label="电工学堂首页">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4.5 13H11l-1 9 8.5-11H12l1-9Z"/></svg></span>
+        <span class="brand-text"><strong>电工学堂</strong><small>LOW VOLTAGE LAB</small></span>
+      </a>
+      <nav class="nav-links">
+        <a data-nav="home" href="index.html">首页</a>
+        <a data-nav="course" href="course.html">系统课程</a>
+        <a data-nav="quiz" href="quiz.html">题库练习</a>
+        <a data-nav="practical" href="practical.html">实操通关</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary nav-cta" href="quiz.html?start=exam">模拟考试 <svg class="icon icon-sm"><use data-icon="arrow-right"></use></svg></a>
+        <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false"><svg class="icon"><use data-icon="menu"></use></svg></button>
+      </div>
+    </div>
+    <div class="mobile-nav">
+      <a data-nav="home" href="index.html">首页 <svg class="icon icon-sm"><use data-icon="chevron-right"></use></svg></a>
+      <a data-nav="course" href="course.html">系统课程 <svg class="icon icon-sm"><use data-icon="chevron-right"></use></svg></a>
+      <a data-nav="quiz" href="quiz.html">题库练习 <svg class="icon icon-sm"><use data-icon="chevron-right"></use></svg></a>
+      <a data-nav="practical" href="practical.html">实操通关 <svg class="icon icon-sm"><use data-icon="chevron-right"></use></svg></a>
+      <a class="btn btn-primary" href="quiz.html?start=exam">开始模拟考试</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="wrap">
+        <div class="crumbs"><a href="index.html">首页</a><svg class="icon icon-sm"><use data-icon="chevron-right"></use></svg><span>系统课程</span></div>
+        <h1>28 节课，<br>从“电是什么”学到能上手</h1>
+        <p class="lead">按七个模块循序推进。每一课都有概念、考点和现场做法，学完可以立即做题检验。进度自动保存在本机。</p>
+        <div class="hero-chips">
+          <span class="tag yellow">2026 版</span>
+          <span class="tag">零基础友好</span>
+          <span class="tag">约 5.5 小时</span>
+          <span class="tag">28 节课</span>
+          <span class="tag">158 道日常题 + 30 道模考题</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="course-toolbar">
+      <div class="wrap toolbar-row">
+        <div class="filter-group" role="group" aria-label="课程筛选">
+          <button class="filter-btn active" data-filter="all">全部课程</button>
+          <button class="filter-btn" data-filter="todo">未学完</button>
+          <button class="filter-btn" data-filter="done">已学完</button>
+        </div>
+        <label class="toolbar-search">
+          <svg class="icon"><use data-icon="search"></use></svg>
+          <input type="search" id="courseSearch" placeholder="搜索课程：漏保、星三角" autocomplete="off">
+        </label>
+      </div>
+    </div>
+
+    <section class="course-main">
+      <div class="wrap">
+        <div class="progress-banner">
+          <div>
+            <h2 id="continueTitle">从第一课开始</h2>
+            <p id="continueText">完成一节课，就在浏览器里记一笔。不用注册，也不会丢。</p>
+            <div class="pb-bar"><i id="courseProgressBar"></i></div>
+          </div>
+          <div class="pb-num">
+            <strong id="coursePct">0%</strong>
+            <span id="courseDone">0 / 28 已完成</span>
+          </div>
+        </div>
+
+        <div class="official-box">
+          <span class="tag teal">2026-12 内容版本</span>
+          <p>已按应急〔2025〕59号补入电子技术、PLC/触摸屏基础、防雷防静电、有限空间和电力电容器；第 9、12、16、17、21、22、23、24、25、27 课已按新规校对。每课“配套练习”会按本课考点直达题库，而不是只跳到题库首页。</p>
+          <p style="font-size:11.5px;color:var(--muted)">依据：<a href="https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/202507/W020250718424673091125.pdf" target="_blank" rel="noopener">59号文</a> · <a href="https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/202512/t20251219_589179.shtml" target="_blank" rel="noopener">19号令</a> · <a href="https://yjglj.gz.gov.cn/zwfw/bszy/content/mpost_10872835.html" target="_blank" rel="noopener">广州应急答疑</a></p>
+        </div>
+
+        <div class="course-modules" id="courseModules">
+          <noscript><p style="padding:24px;color:#6e7787">课程列表需要启用 JavaScript 才能显示。</p></noscript>
+        </div>
+
+        <div class="empty-state" id="courseEmpty" style="display:none">
+          <svg class="icon"><use data-icon="search"></use></svg>
+          没有找到匹配的课程，换个关键词试试。
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4.5 13H11l-1 9 8.5-11H12l1-9Z"/></svg></span>
+            <span class="brand-text"><strong>电工学堂</strong><small>LOW VOLTAGE LAB</small></span>
+          </a>
+          <p>一个为零基础备考低压电工证的人准备的学习站。把知识讲明白，把安全讲透彻。</p>
+          <div class="seal" style="margin-top:14px"><i></i>学习进度仅保存在本机</div>
+        </div>
+        <div class="footer-col">
+          <h4>学习</h4>
+          <a href="course.html">系统课程</a>
+          <a href="lesson.html?id=l1">第一课</a>
+          <a href="course.html#m7">考前冲刺</a>
+        </div>
+        <div class="footer-col">
+          <h4>练习</h4>
+          <a href="quiz.html">题库首页</a>
+          <a href="quiz.html?start=exam">模拟考试</a>
+          <a href="quiz.html?mode=wrong">错题重练</a>
+        </div>
+        <div class="footer-col">
+          <h4>实操</h4>
+          <a href="practical.html">四大科目</a>
+          <a href="practical.html#firstaid">触电急救</a>
+          <a href="practical.html#checklist">考前清单</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> 电工学堂 · 内容版本 2026-12 · 学习辅助资料，不替代官方培训</span>
+        <span>依据 59 号文、19 号令及广东现行说明；具体以当地应急管理部门/考点通知为准</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/course.js"></script>
+</body>
+</html>

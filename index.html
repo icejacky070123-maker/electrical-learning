@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="电工学堂：面向广东低压电工作业初考生的学习站。28 节系统课程、158 道日常题 + 30 道模考专用题、四科实操拆解，依据 59 号文与 19 号令更新。">
+  <title>电工学堂 · 从零开始拿下低压电工证</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#101b2d">
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="home">
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="index.html" aria-label="电工学堂首页">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4.5 13H11l-1 9 8.5-11H12l1-9Z"/></svg></span>
+        <span class="brand-text"><strong>电工学堂</strong><small>LOW VOLTAGE LAB</small></span>
+      </a>
+      <nav class="nav-links">
+        <a data-nav="home" href="index.html">首页</a>
+        <a data-nav="course" href="course.html">系统课程</a>
+        <a data-nav="quiz" href="quiz.html">题库练习</a>
+        <a data-nav="practical" href="practical.html">实操通关</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary nav-cta" href="quiz.html?start=exam">模拟考试 <svg class="icon icon-sm"><use data-icon="arrow-right"></use></svg></a>
+        <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false"><svg class="icon"><use data-icon="menu"></use></svg></button>
+      </div>
+    </div>
+    <div class="mobile-nav">
+      <a data-nav="home" href="index.html">首页 <svg class="icon icon-sm"><use data-icon="chevron-right"></use></svg></a>
+      <a data-nav="course" href="course.html">系统课程 <svg class="icon icon-sm"><use data-icon="chevron-right"></use></svg></a>
+      <a data-nav="quiz" href="quiz.html">题库练习 <svg class="icon icon-sm"><use data-icon="chevron-right"></use></svg></a>
+      <a data-nav="practical" href="practical.html">实操通关 <svg class="icon icon-sm"><use data-icon="chevron-right"></use></svg></a>
+      <a class="btn btn-primary" href="quiz.html?start=exam">开始模拟考试</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">广东 · 低压电工作业 · 2026 版</span>
+          <h1>从零开始，<br>拿下<em>低压电工证</em></h1>
+          <p class="hero-lead">不用先懂电，也不用害怕公式。28 节循序渐进的课程、158 道日常题 + 30 道模考专用题、4 个实操科目拆解，按 2026 年新规把“看不懂”变成“做得对”。</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="lesson.html?id=l1">开始第一课 <svg class="icon icon-sm"><use data-icon="arrow-right"></use></svg></a>
+            <a class="btn btn-ghost light" href="quiz.html?start=quick">先做 10 道题 <svg class="icon icon-sm"><use data-icon="play"></use></svg></a>
+          </div>
+          <div class="hero-meta">
+            <span><i class="dot"></i><strong>28</strong> 节系统课</span>
+            <span><i class="dot"></i><strong>158+30</strong> 道题</span>
+            <span><i class="dot"></i><strong>4</strong> 大实操科目</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <svg class="circuit-deco" viewBox="0 0 150 150" fill="none" aria-hidden="true">
+            <path d="M10 20h40v30h50V20h40M10 80h30v40h60V80h40M20 130h20V80M110 130h20V80"/>
+            <circle cx="10" cy="20" r="3" fill="#f4c64a"/><circle cx="140" cy="20" r="3" fill="#f4c64a"/>
+            <circle cx="10" cy="80" r="3" fill="#f4c64a"/><circle cx="140" cy="80" r="3" fill="#f4c64a"/>
+          </svg>
+          <div class="dash-card">
+            <div class="dash-top">
+              <strong>我的学习仪表盘</strong>
+              <span class="live"><i></i>STUDY MODE</span>
+            </div>
+            <div class="dash-main">
+              <div class="ring" id="heroRing" style="--p:0">
+                <div class="ring-inner"><strong id="heroPct">0%</strong><span>课程完成度</span></div>
+              </div>
+              <div class="dash-copy">
+                <h3 id="heroTitle">从第一课开始，<br>建立你的电工知识框架</h3>
+                <p id="heroSub">完成课程和刷题，进度会自动保存在本机。</p>
+                <a class="mini-link" href="course.html">查看学习计划 <svg class="icon icon-sm"><use data-icon="arrow-right"></use></svg></a>
+              </div>
+            </div>
+            <div class="dash-rows">
+              <div class="dash-row">
+                <span>课程进度</span>
+                <div class="bar"><i id="barLessons" style="width:0%"></i></div>
+                <b id="numLessons">0 / 28</b>
+              </div>
+              <div class="dash-row">
+                <span>刷题正确率</span>
+                <div class="bar"><i id="barAccuracy" style="width:0%;background:#e9693c"></i></div>
+                <b id="numAccuracy">--</b>
+              </div>
+              <div class="dash-row">
+                <span>模拟考试</span>
+                <div class="bar"><i id="barExam" style="width:0%;background:#f4c64a"></i></div>
+                <b id="numExam">未参加</b>
+              </div>
+            </div>
+          </div>
+          <div class="floating-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 4.5 6v6c0 4.6 3.2 8.1 7.5 9 4.3-.9 7.5-4.4 7.5-9V6L12 3Z"/><path d="m8.8 12 2.1 2.1 4.3-4.3"/></svg>
+            <span>理论 + 实操<br>双 80 · 广东单科也 80</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="fact-bar" aria-label="考试关键信息">
+      <div class="fact-track">
+        <div class="fact-item"><svg class="icon"><use data-icon="zap"></use></svg><b>1 kV</b> 以下低压作业</div>
+        <div class="fact-item"><svg class="icon"><use data-icon="target"></use></svg><b>双 80</b> 理论 / 实操总分合格</div>
+        <div class="fact-item"><svg class="icon"><use data-icon="calendar"></use></svg><b>6 年</b> 证书有效期</div>
+        <div class="fact-item"><svg class="icon"><use data-icon="refresh"></use></svg><b>到期换证</b> 不再 3 年复审</div>
+        <div class="fact-item"><svg class="icon"><use data-icon="award"></use></svg><b>K1-K4</b> 广东现行各科 ≥80</div>
+        <div class="fact-item"><svg class="icon"><use data-icon="zap"></use></svg><b>1 kV</b> 以下低压作业</div>
+        <div class="fact-item"><svg class="icon"><use data-icon="target"></use></svg><b>双 80</b> 理论 / 实操总分合格</div>
+        <div class="fact-item"><svg class="icon"><use data-icon="calendar"></use></svg><b>6 年</b> 证书有效期</div>
+        <div class="fact-item"><svg class="icon"><use data-icon="refresh"></use></svg><b>到期换证</b> 不再 3 年复审</div>
+        <div class="fact-item"><svg class="icon"><use data-icon="award"></use></svg><b>K1-K4</b> 广东现行各科 ≥80</div>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="wrap intro-grid">
+        <div class="intro-sticky reveal">
+          <span class="eyebrow">WHY THIS CERTIFICATE</span>
+          <h2>不是背题，<br>是学会一门吃饭的手艺</h2>
+          <p>低压电工证是上岗的“通行证”，但真正的底气来自会看、会接、会查、会保护自己。这里从最基础的概念讲起，把考试要点和现场经验放在一起。</p>
+          <a class="btn btn-dark" href="course.html">查看完整课程 <svg class="icon icon-sm"><use data-icon="arrow-right"></use></svg></a>
+        </div>
+        <div class="value-list">
+          <div class="value-item reveal">
+            <span class="value-num">01</span>
+            <div>
+              <h3>上岗必备，合法作业</h3>
+              <p>电工作业属于特种作业，必须持证上岗。物业、工厂、装修、设备维护等岗位，低压电工证都是基础门槛。</p>
+              <span class="tag yellow">刚性需求</span>
+            </div>
+          </div>
+          <div class="value-item reveal">
+            <span class="value-num">02</span>
+            <div>
+              <h3>零基础也能学，但要有顺序</h3>
+              <p>先认识电，再学安全，然后才是工具、线路和电机控制。跳着学，越学越乱；按路径走，每一步都接得上。</p>
+              <span class="tag teal">循序渐进</span>
+            </div>
+          </div>
+          <div class="value-item reveal">
+            <span class="value-num">03</span>
+            <div>
+              <h3>考试考什么，就重点讲什么</h3>
+              <p>每节课标注考点和易错点，题库按章节分类，模拟卷按真实题型组卷。学完就练，练完就知道差在哪。</p>
+              <span class="tag orange">考点导向</span>
+            </div>
+          </div>
+          <div class="value-item reveal">
+            <span class="value-num">04</span>
+            <div>
+              <h3>安全习惯，比证书更重要</h3>
+              <p>停电、验电、放电、接地、挂牌，这些动作看着“麻烦”，却是每个电工平安回家的原因。课程里会反复强调。</p>
+              <span class="tag blue">终身受用</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section path-section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">LEARNING PATH</span>
+            <h2>四周，从“不敢碰”到“能上手”</h2>
+            <p>按能力拆成四个阶段，每个阶段都有明确目标和练习。你不需要一次学完，只需要每天往前走一点。</p>
+          </div>
+          <a class="btn btn-ghost light" href="course.html">进入课程 <svg class="icon icon-sm"><use data-icon="arrow-right"></use></svg></a>
+        </div>
+        <div class="path-grid">
+          <a class="path-step reveal" href="course.html#m1">
+            <div class="step-top"><span class="step-no">STAGE 01</span><span class="step-icon"><svg class="icon"><use data-icon="book"></use></svg></span></div>
+            <h3>建立电学与安全框架</h3>
+            <p>电压、电流、电阻、交流电，以及触电方式和安全电压。先把“电是什么、为什么危险”讲透。</p>
+            <div class="step-meta"><span>约 7 天 · 9 课</span><b>基础</b></div>
+          </a>
+          <a class="path-step reveal" href="course.html#m3">
+            <div class="step-top"><span class="step-no">STAGE 02</span><span class="step-icon"><svg class="icon"><use data-icon="tool"></use></svg></span></div>
+            <h3>学会工具与家庭线路</h3>
+            <p>万用表、兆欧表、验电笔，导线连接、照明双控、插座与配电箱。开始动手，也开始看懂图。</p>
+            <div class="step-meta"><span>约 7 天 · 7 课</span><b>动手</b></div>
+          </a>
+          <a class="path-step reveal" href="course.html#m5">
+            <div class="step-top"><span class="step-no">STAGE 03</span><span class="step-icon"><svg class="icon"><use data-icon="gauge"></use></svg></span></div>
+            <h3>搞定电机与临时用电</h3>
+            <p>接触器、继电器、正反转、星三角，再到三级配电和两级保护。这是考试的硬骨头。</p>
+            <div class="step-meta"><span>约 7 天 · 7 课</span><b>进阶</b></div>
+          </a>
+          <a class="path-step reveal" href="course.html#m7">
+            <div class="step-top"><span class="step-no">STAGE 04</span><span class="step-icon"><svg class="icon"><use data-icon="award"></use></svg></span></div>
+            <h3>急救、法规与考前冲刺</h3>
+            <p>触电急救、电气火灾、证书法规，配上高频考点和模拟卷。把会的东西，稳定变成分数。</p>
+            <div class="step-meta"><span>约 9 天 · 5 课</span><b>冲刺</b></div>
+          </a>
+        </div>
+        <div class="path-foot">
+          <p>建议每天 <b>60～90 分钟</b>：20 分钟看课，20 分钟复述或画图，20 分钟做题。</p>
+          <a class="btn btn-primary btn-sm" href="lesson.html?id=l1">现在开始 <svg class="icon icon-sm"><use data-icon="arrow-right"></use></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">CURRICULUM</span>
+            <h2>七门课，把低压电工拆开讲</h2>
+            <p>每个模块都从一个真实问题出发，讲清概念、考点和现场做法。可以按顺序学，也可以直接补薄弱环节。</p>
+          </div>
+          <a class="btn btn-ghost" href="course.html">全部 28 课 <svg class="icon icon-sm"><use data-icon="list"></use></svg></a>
+        </div>
+        <div class="module-grid">
+          <a class="module-card card reveal" href="course.html#m1">
+            <div class="m-top"><span class="module-icon yellow"><svg class="icon icon-lg"><use data-icon="zap"></use></svg></span><span class="tag yellow">4 课</span></div>
+            <h3>电工基础知识</h3>
+            <p>电流、电压、电阻与欧姆定律，从基础概念、分步计算到低压安全边界一次讲清。</p>
+            <div class="m-foot"><span>约 57 分钟</span><span class="arrow"><svg class="icon icon-sm"><use data-icon="arrow-right"></use></svg></span></div>
+            <span class="index-mark">01</span>
+          </a>
+          <a class="module-card card reveal" href="course.html#m2">
+            <div class="m-top"><span class="module-icon orange"><svg class="icon icon-lg"><use data-icon="shield"></use></svg></span><span class="tag orange">5 课</span></div>
+            <h3>安全用电</h3>
+            <p>触电方式、安全电压、接地接零、漏电保护、绝缘屏护和停电作业五步法。</p>
+            <div class="m-foot"><span>约 56 分钟</span><span class="arrow"><svg class="icon icon-sm"><use data-icon="arrow-right"></use></svg></span></div>
+            <span class="index-mark">02</span>
+          </a>
+          <a class="module-card card reveal" href="course.html#m3">
+            <div class="m-top"><span class="module-icon teal"><svg class="icon icon-lg"><use data-icon="tool"></use></svg></span><span class="tag teal">3 课</span></div>
+            <h3>工具与仪表</h3>
+            <p>电工工具、个人防护、万用表、钳形表、兆欧表和验电笔的正确使用。</p>
+            <div class="m-foot"><span>约 35 分钟</span><span class="arrow"><svg class="icon icon-sm"><use data-icon="arrow-right"></use></svg></span></div>
+            <span class="index-mark">03</span>
+          </a>
+          <a class="module-card card reveal" href="course.html#m4">
+            <div class="m-top"><span class="module-icon blue"><svg class="icon icon-lg"><use data-icon="bulb"></use></svg></span><span class="tag blue">4 课</span></div>
+            <h3>导线与照明</h3>
+            <p>导线选型、颜色、截面积、连接工艺，单控双控、插座和配电箱接线。</p>
+            <div class="m-foot"><span>约 50 分钟</span><span class="arrow"><svg class="icon icon-sm"><use data-icon="arrow-right"></use></svg></span></div>
+            <span class="index-mark">04</span>
+          </a>
+          <a class="module-card card reveal" href="course.html#m5">
+            <div class="m-top"><span class="module-icon yellow"><svg class="icon icon-lg"><use data-icon="gauge"></use></svg></span><span class="tag yellow">4 课</span></div>
+            <h3>低压电器与电机</h3>
+            <p>断路器、熔断器、接触器、热继电器，三相异步电动机、正反转和星三角。</p>
+            <div class="m-foot"><span>约 53 分钟</span><span class="arrow"><svg class="icon icon-sm"><use data-icon="arrow-right"></use></svg></span></div>
+            <span class="index-mark">05</span>
+          </a>
+          <a class="module-card card reveal" href="course.html#m6">
+            <div class="m-top"><span class="module-icon teal"><svg class="icon icon-lg"><use data-icon="grid"></use></svg></span><span class="tag teal">4 课</span></div>
+            <h3>配电与法规</h3>
+            <p>三级配电、两级保护、电气识图、电气火灾防爆、特种作业证法规。</p>
+            <div class="m-foot"><span>约 46 分钟</span><span class="arrow"><svg class="icon icon-sm"><use data-icon="arrow-right"></use></svg></span></div>
+            <span class="index-mark">06</span>
+          </a>
+          <a class="module-card card reveal" href="course.html#m7">
+            <div class="m-top"><span class="module-icon orange"><svg class="icon icon-lg"><use data-icon="heart"></use></svg></span><span class="tag orange">4 课</span></div>
+            <h3>急救与冲刺</h3>
+            <p>触电急救、心肺复苏、事故处置、高频考点和 30 天备考计划。</p>
+            <div class="m-foot"><span>约 45 分钟</span><span class="arrow"><svg class="icon icon-sm"><use data-icon="arrow-right"></use></svg></span></div>
+            <span class="index-mark">07</span>
+          </a>
+          <a class="module-card card reveal" href="quiz.html" style="background:var(--ink);color:#fff;border-color:var(--ink)">
+            <div class="m-top"><span class="module-icon" style="background:rgba(244,198,74,.14);color:var(--yellow)"><svg class="icon icon-lg"><use data-icon="target"></use></svg></span><span class="tag" style="background:rgba(255,255,255,.1);color:rgba(255,255,255,.7)">158+30 题</span></div>
+            <h3>去题库检验一下</h3>
+            <p style="color:rgba(255,255,255,.55)">按章节练习，或直接来一套本站 100 题的模拟考试。答错自动收录，考前只看错题。</p>
+            <div class="m-foot" style="border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.5)"><span>开始刷题</span><span class="arrow" style="border-color:rgba(255,255,255,.25)"><svg class="icon icon-sm"><use data-icon="arrow-right"></use></svg></span></div>
+            <span class="index-mark" style="color:rgba(255,255,255,.05)">Q</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section exam-section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">EXAM FORMAT</span>
+            <h2>考试到底考什么</h2>
+            <p>全国标准：理论、实操各自 80 分合格，理论通过后才能考实操。广东自 2026-10-09 起还要求实操总分和 K1～K4 单科都达到 80。</p>
+          </div>
+          <a class="btn btn-ghost" href="practical.html">实操怎么考 <svg class="icon icon-sm"><use data-icon="arrow-right"></use></svg></a>
+        </div>
+        <div class="exam-grid">
+          <div class="exam-panel dark reveal">
+            <div class="exam-head"><span class="num">PART 01</span><h3>理论考试</h3></div>
+            <div class="exam-big">100<small>分制 · 80 分合格</small></div>
+            <ul>
+              <li><svg class="icon icon-sm"><use data-icon="check"></use></svg><span>判断题 + 单选题，计算机考试；全国大纲未规定题量和时长</span></li>
+              <li><svg class="icon icon-sm"><use data-icon="check"></use></svg><span>本站模拟配置：70 判断 + 30 单选，60 分钟，100 题</span></li>
+              <li><svg class="icon icon-sm"><use data-icon="check"></use></svg><span>含 30 道模考专用题，不进入日常练习，降低“刷熟题”影响</span></li>
+              <li><svg class="icon icon-sm"><use data-icon="check"></use></svg><span>做完立刻出分，错题自动进入错题本（模考专用题除外）</span></li>
+            </ul>
+            <div class="footnote">“70+30 / 60 分钟”是本站模拟配置，不是官方考务安排；真实题量以当地考试机构通知为准。</div>
+          </div>
+          <div class="exam-panel reveal">
+            <div class="exam-head"><span class="num">PART 02</span><h3>实操考试</h3></div>
+            <div class="exam-big">4<small>科 · 各抽 1 题 · 权重 20/20/40/20</small></div>
+            <ul>
+              <li><svg class="icon icon-sm"><use data-icon="check"></use></svg><span>K1 安全用具使用（20 分）</span></li>
+              <li><svg class="icon icon-sm"><use data-icon="check"></use></svg><span>K2 作业现场安全隐患排除（20 分）</span></li>
+              <li><svg class="icon icon-sm"><use data-icon="check"></use></svg><span>K3 安全操作技术（40 分）</span></li>
+              <li><svg class="icon icon-sm"><use data-icon="check"></use></svg><span>K4 作业现场应急处置（20 分）</span></li>
+            </ul>
+            <div class="footnote">广东现行：总分 ≥80 且 K1～K4 各科 ≥80；K1～K3 按顺序，触发安全不合格项可能直接 0 分。<a href="http://fssyjglj.foshan.gov.cn/ajdt/gzdt/content/post_7333608.html" target="_blank" rel="noopener" style="color:var(--teal);text-decoration:underline">来源</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap plan-grid">
+        <div class="plan-sticky reveal">
+          <span class="eyebrow">30-DAY PLAN</span>
+          <h2>给你一份能执行的备考表</h2>
+          <p>不用每天学很久，关键是不断线。按四周推进，最后一周把时间留给错题和实操。</p>
+          <div class="plan-note">
+            <b>每天 60～90 分钟</b>
+            20 分钟看课 + 20 分钟复述或画图 + 20 分钟做题。输出比输入更重要。
+          </div>
+          <a class="btn btn-dark" href="lesson.html?id=l28" style="margin-top:20px">查看详细计划 <svg class="icon icon-sm"><use data-icon="arrow-right"></use></svg></a>
+        </div>
+        <div class="plan">
+          <div class="plan-week reveal">
+            <span class="wk">WEEK 01</span>
+            <div>
+              <h3>打地基：电学与安全</h3>
+              <p>先搞清楚电压、电流、电阻和三相电，再学触电方式、接地接零。安全部分要能用自己的话讲出来。</p>
+              <div class="chips"><span class="tag yellow">第 1～9 课</span><span class="tag">每天 1 课</span><span class="tag">周末小测</span></div>
+            </div>
+          </div>
+          <div class="plan-week reveal">
+            <span class="wk">WEEK 02</span>
+            <div>
+              <h3>练手艺：工具与线路</h3>
+              <p>万用表、兆欧表要会接；导线连接、照明双控、插座和配电箱要能按图接对。开始建立错题本。</p>
+              <div class="chips"><span class="tag yellow">第 10～16 课</span><span class="tag">动手练习</span><span class="tag">错题本</span></div>
+            </div>
+          </div>
+          <div class="plan-week reveal">
+            <span class="wk">WEEK 03</span>
+            <div>
+              <h3>啃硬骨头：电机控制</h3>
+              <p>正反转、自锁互锁、星三角，是理论题也是实操题。能画图、能说出每个触点的作用。</p>
+              <div class="chips"><span class="tag yellow">第 17～23 课</span><span class="tag">画控制图</span><span class="tag">2 套模拟卷</span></div>
+            </div>
+          </div>
+          <div class="plan-week reveal">
+            <span class="wk">WEEK 04</span>
+            <div>
+              <h3>冲刺：急救、法规与错题</h3>
+              <p>心肺复苏、灭火器选择、证书法规，配上高频数字。考前只过错题和实操清单，不盲目刷新题。</p>
+              <div class="chips"><span class="tag yellow">第 24～28 课</span><span class="tag">3 套模拟卷</span><span class="tag">实操清单</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="updates">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">2026 VERSION NOTES</span>
+            <h2>这次更新，先把规则改对</h2>
+            <p>旧版网站里的“3 年复审”“科目二安全操作、科目三隐患排除”等口径已按现行文件修订。规则以官方原文为准，课程与题库按同一版本对齐。</p>
+          </div>
+          <a class="btn btn-ghost" href="lesson.html?id=l24">看法规课 <svg class="icon icon-sm"><use data-icon="arrow-right"></use></svg></a>
+        </div>
+        <div class="source-grid">
+          <div class="source-card">
+            <h3>考试规则：四科顺序与合格线</h3>
+            <ul>
+              <li><strong>全国 59 号文</strong><span>K1 安全用具 20% → K2 隐患排除 20% → K3 安全操作 40% → K4 应急处置 20%；理论、实操各 80 分合格；有否决项未通过则实操不合格。</span></li>
+              <li><strong>广东现行（2026-10-09 起）</strong><span>实操总分 ≥80，且 K1～K4 各科 ≥80；K1～K3 按顺序；安全不合格项可能直接 0 分。</span></li>
+              <li><strong>本站模拟</strong><span>“70 判断 + 30 单选 / 60 分钟”只是模拟配置，不是官方考务安排。</span></li>
+            </ul>
+          </div>
+          <div class="source-card">
+            <h3>证书：6 年到期换证，不再 3 年复审</h3>
+            <ul>
+              <li><strong>换证培训/考试</strong><span>有效期届满前 6 个月内完成 8 学时理论培训和理论考试。</span></li>
+              <li><strong>换证申请</strong><span>有效期届满前 60 日内提出。</span></li>
+              <li><strong>失效处理</strong><span>失效未超 1 年按换证；超过 1 年按首次取证；特殊原因可延期，最长 2 年。</span></li>
+            </ul>
+          </div>
+          <div class="source-card">
+            <h3>内容：补上 2025 大纲新增考点</h3>
+            <ul>
+              <li><strong>电子技术 / PLC / 触摸屏</strong><span>已补入第 4、22 课，并新增配套题。</span></li>
+              <li><strong>防雷防静电 / 有限空间 / 电容器</strong><span>已补入第 17、21、23 课，并新增配套题。</span></li>
+              <li><strong>验电与检修安全</strong><span>区分氖泡试电笔与检修验电器；停电作业顺序按“停电、验电、放电、接地、挂牌”核对。</span></li>
+            </ul>
+          </div>
+          <div class="source-card verify-card">
+            <h3>仍需当地考点/实操教员确认</h3>
+            <ul>
+              <li>K1 具体抽题、验电器型号、氖泡试电笔能否作为辅助。</li>
+              <li>广东低压“安全不合格项”逐题清单（官方公开文章只有示例）。</li>
+              <li>K3 评分表、时限、设备型号；K4 是否要求 AED/隔离膜。</li>
+              <li>当地理论考试题量与时长；旧证衔接以证书签发机关答复为准。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="source-grid" style="margin-top:16px">
+          <div class="source-card" style="grid-column:1/-1">
+            <h3>大纲覆盖对照：哪些是原有、哪些是这次补齐</h3>
+            <div class="table-wrap">
+              <table class="prac-table">
+                <thead><tr><th>59号大纲内容</th><th>对应课程/页面</th><th>处理</th></tr></thead>
+                <tbody>
+                  <tr><td>电路、电磁感应、电子技术、PLC/触摸屏</td><td>第 1～4 课；第 22 课</td><td>原有电路/识图；电子技术、PLC/触摸屏为本次补入</td></tr>
+                  <tr><td>风险辨识、隐患排查、电气事故防范</td><td>第 5～9 课；实操 K2</td><td>原有安全框架；新增 K2 看图互动</td></tr>
+                  <tr><td>绝缘、屏护、接地接零、漏保、安全电压</td><td>第 5～9 课</td><td>原有，按 19 号令和验电要求校对</td></tr>
+                  <tr><td>电气火灾、防雷防静电、有限空间</td><td>第 23 课；第 21 课</td><td>防雷防静电、有限空间为本次补入</td></tr>
+                  <tr><td>电工仪表、工具、移动设备、防爆设备</td><td>第 10～12 课；第 23 课</td><td>原有；补充验电器具区别</td></tr>
+                  <tr><td>低压电器、电机、线路、照明、电能表、配电柜、电力电容器</td><td>第 13～20 课；第 16、17 课；实操 K3</td><td>电力电容器、电能表/配电柜拓展为本次补入</td></tr>
+                  <tr><td>临时用电、应急处置、心肺复苏、灭火器</td><td>第 21、25、26 课；实操 K4</td><td>原有，按现行规则校对</td></tr>
+                  <tr><td>K1～K4 实操项目</td><td>实操通关页</td><td>按 20/20/40/20 重排；补 7 个 K3 项目、隐患互动、自测</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="source-grid" style="margin-top:16px">
+          <div class="source-card">
+            <h3>官方原文</h3>
+            <ul>
+              <li><a href="https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/202507/W020250718424673091125.pdf" target="_blank" rel="noopener">应急〔2025〕59号 附件1</a><span>低压电工作业培训大纲和考核标准</span></li>
+              <li><a href="https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/202512/t20251219_589179.shtml" target="_blank" rel="noopener">应急管理部令第19号</a><span>2026-06-01 起施行</span></li>
+            </ul>
+          </div>
+          <div class="source-card">
+            <h3>广东当地说明</h3>
+            <ul>
+              <li><a href="https://yjglj.gz.gov.cn/zwfw/bszy/content/mpost_10872835.html" target="_blank" rel="noopener">广州应急管理局：特种作业高频问题答疑</a><span>旧证衔接、换证、学历、补考</span></li>
+              <li><a href="http://fssyjglj.foshan.gov.cn/ajdt/gzdt/content/post_7333608.html" target="_blank" rel="noopener">佛山应急管理局：新版实操题库</a><span>2026-10-09 起，总分+单科≥80</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="wrap cta-inner">
+        <div>
+          <h2>今天先学一节课，<br>比收藏十个攻略更有用。</h2>
+          <p>不需要注册，不收集个人信息。学习进度只保存在你的浏览器里，打开就能学。</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-dark" href="lesson.html?id=l1">开始第一课 <svg class="icon icon-sm"><use data-icon="arrow-right"></use></svg></a>
+          <a class="btn btn-ghost" href="quiz.html?start=exam" style="border-color:rgba(16,27,45,.28)">做套模拟卷</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4.5 13H11l-1 9 8.5-11H12l1-9Z"/></svg></span>
+            <span class="brand-text"><strong>电工学堂</strong><small>LOW VOLTAGE LAB</small></span>
+          </a>
+          <p>一个为零基础备考低压电工证的人准备的学习站。把知识讲明白，把安全讲透彻。</p>
+          <div class="seal" style="margin-top:14px"><i></i>学习进度仅保存在本机</div>
+        </div>
+        <div class="footer-col">
+          <h4>学习</h4>
+          <a href="course.html">系统课程</a>
+          <a href="lesson.html?id=l1">第一课</a>
+          <a href="course.html#m7">考前冲刺</a>
+        </div>
+        <div class="footer-col">
+          <h4>练习</h4>
+          <a href="quiz.html">题库首页</a>
+          <a href="quiz.html?start=exam">模拟考试</a>
+          <a href="quiz.html?mode=wrong">错题重练</a>
+        </div>
+        <div class="footer-col">
+          <h4>实操</h4>
+          <a href="practical.html">四大科目</a>
+          <a href="practical.html#firstaid">触电急救</a>
+          <a href="practical.html#checklist">考前清单</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> 电工学堂 · 内容版本 2026-12 · 学习辅助资料，不替代官方培训</span>
+        <span>依据 59 号文、19 号令及广东现行说明；具体以当地应急管理部门/考点通知为准</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/home.js"></script>
+</body>
+</html>

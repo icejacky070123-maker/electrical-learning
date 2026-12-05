@@ -1,0 +1,49 @@
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs, temporary files and local test artifacts
+*.log
+*.tmp
+*.temp
+*.bak
+*.orig
+coverage/
+screenshots/
+_test/
+_test-results/
+
+# Local secrets and credentials (never commit)
+.env
+.env.*
+!.env.example
+.dev.vars
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local tooling and deployment caches
+.wrangler/
+.node_modules/
+node_modules/
+.cache/
+
+# Archives and backups kept outside the repository
+*.zip
+*.7z
+*.rar
+backup/
+backups/
+*_backup/
+
+# Internal audit/development reports contain local filesystem paths.
+# Keep them locally, but do not publish them with the website repository.
+开发报告.md
+离线能力检查报告.md
+PWA改造报告.md
+Cloudflare部署操作指南.md

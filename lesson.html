@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="低压电工系统课程详情：概念、考点与现场做法。">
+  <title>课程详情 · 电工学堂</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#101b2d">
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="course">
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="index.html" aria-label="电工学堂首页">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4.5 13H11l-1 9 8.5-11H12l1-9Z"/></svg></span>
+        <span class="brand-text"><strong>电工学堂</strong><small>LOW VOLTAGE LAB</small></span>
+      </a>
+      <nav class="nav-links">
+        <a data-nav="home" href="index.html">首页</a>
+        <a data-nav="course" href="course.html">系统课程</a>
+        <a data-nav="quiz" href="quiz.html">题库练习</a>
+        <a data-nav="practical" href="practical.html">实操通关</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary nav-cta" href="quiz.html?start=exam">模拟考试 <svg class="icon icon-sm"><use data-icon="arrow-right"></use></svg></a>
+        <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false"><svg class="icon"><use data-icon="menu"></use></svg></button>
+      </div>
+    </div>
+    <div class="mobile-nav">
+      <a data-nav="home" href="index.html">首页 <svg class="icon icon-sm"><use data-icon="chevron-right"></use></svg></a>
+      <a data-nav="course" href="course.html">系统课程 <svg class="icon icon-sm"><use data-icon="chevron-right"></use></svg></a>
+      <a data-nav="quiz" href="quiz.html">题库练习 <svg class="icon icon-sm"><use data-icon="chevron-right"></use></svg></a>
+      <a data-nav="practical" href="practical.html">实操通关 <svg class="icon icon-sm"><use data-icon="chevron-right"></use></svg></a>
+      <a class="btn btn-primary" href="quiz.html?start=exam">开始模拟考试</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="lesson-hero">
+      <div class="wrap">
+        <div class="crumbs" id="lessonCrumbs"><a href="index.html">首页</a><svg class="icon icon-sm"><use data-icon="chevron-right"></use></svg><a href="course.html">系统课程</a></div>
+        <div id="lessonTags" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px"></div>
+        <h1 id="lessonTitle">正在加载课程…</h1>
+        <div class="lesson-metas">
+          <span><svg class="icon icon-sm"><use data-icon="clock"></use></svg><span id="lessonMinutes">— 分钟</span></span>
+          <span><svg class="icon icon-sm"><use data-icon="book"></use></svg><span id="lessonModule">—</span></span>
+          <span><svg class="icon icon-sm"><use data-icon="target"></use></svg><span id="lessonDifficulty">—</span></span>
+          <span><svg class="icon icon-sm"><use data-icon="check"></use></svg><span id="lessonDoneState">未完成</span></span>
+        </div>
+        <div class="lesson-progress-line" id="readingLine"></div>
+      </div>
+    </section>
+
+    <section class="lesson-main">
+      <div class="wrap">
+        <div class="lesson-layout">
+          <article class="prose" id="lessonArticle">
+            <p>课程加载中，请稍候。如果长时间没有内容，请返回<a href="course.html">课程列表</a>重新进入。</p>
+          </article>
+
+          <aside class="lesson-aside">
+            <div class="toc-card">
+              <h4>本节目录</h4>
+              <div id="lessonToc"></div>
+            </div>
+            <div class="aside-note">
+              <b><svg class="icon icon-sm"><use data-icon="spark"></use></svg>学完怎么检验</b>
+              去题库做本课考点对应的练习题。做错的题会自动收进错题本，考前只看错题。
+            </div>
+            <div class="aside-actions">
+              <button class="btn btn-primary btn-sm" id="asideDoneBtn" type="button">
+                <svg class="icon icon-sm"><use data-icon="check"></use></svg><span>标记本课完成</span>
+              </button>
+              <a class="btn btn-ghost btn-sm" id="quizLink" href="quiz.html">配套练习 <svg class="icon icon-sm"><use data-icon="arrow-right"></use></svg></a>
+              <a class="btn btn-ghost btn-sm" href="course.html">返回课程表</a>
+            </div>
+          </aside>
+        </div>
+
+        <div class="lesson-nav" id="lessonNav"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4.5 13H11l-1 9 8.5-11H12l1-9Z"/></svg></span>
+            <span class="brand-text"><strong>电工学堂</strong><small>LOW VOLTAGE LAB</small></span>
+          </a>
+          <p>一个为零基础备考低压电工证的人准备的学习站。把知识讲明白，把安全讲透彻。</p>
+          <div class="seal" style="margin-top:14px"><i></i>学习进度仅保存在本机</div>
+        </div>
+        <div class="footer-col">
+          <h4>学习</h4>
+          <a href="course.html">系统课程</a>
+          <a href="lesson.html?id=l1">第一课</a>
+          <a href="course.html#m7">考前冲刺</a>
+        </div>
+        <div class="footer-col">
+          <h4>练习</h4>
+          <a href="quiz.html">题库首页</a>
+          <a href="quiz.html?start=exam">模拟考试</a>
+          <a href="quiz.html?mode=wrong">错题重练</a>
+        </div>
+        <div class="footer-col">
+          <h4>实操</h4>
+          <a href="practical.html">四大科目</a>
+          <a href="practical.html#firstaid">触电急救</a>
+          <a href="practical.html#checklist">考前清单</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> 电工学堂 · 内容版本 2026-12 · 学习辅助资料，不替代官方培训</span>
+        <span>依据 59 号文、19 号令及广东现行说明；具体以当地应急管理部门/考点通知为准</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/questions.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/lesson.js"></script>
+</body>
+</html>
