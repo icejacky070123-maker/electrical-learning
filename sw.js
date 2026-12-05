@@ -1,4 +1,4 @@
-const CACHE_NAME = "dg-site-v2";
+const CACHE_NAME = "dg-site-v3";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -22,6 +22,13 @@ const PRECACHE_URLS = [
 ];
 const PRECACHE_PATHS = new Set(PRECACHE_URLS.map(function (path) {
   return new URL(path, self.location.href).pathname;
+}));
+
+const OFFLINE_PAGES = new Map(PRECACHE_URLS.filter(function (path) {
+  return path.endsWith(".html");
+}).map(function (path) {
+  const url = new URL(path, self.location.href);
+  return [url.pathname.slice(0, -5), url.href];
 }));
 
 self.addEventListener("install", function (event) {
@@ -49,38 +56,25 @@ self.addEventListener("fetch", function (event) {
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
+  if (url.origin !== self.location.origin || url.pathname === "/__login") return;
 
   if (request.mode === "navigate") {
     event.respondWith(
-      caches.match(request, { ignoreSearch: true })
-        .then(function (cached) {
-          if (cached) return cached;
-          return fetch(request).then(function (response) {
-            if (response.ok) {
-              const copy = response.clone();
-              caches.open(CACHE_NAME).then(function (cache) { cache.put(request, copy); });
-            }
-            return response;
-          });
-        })
-        .catch(function () { return caches.match("./index.html"); })
+      fetch(request).catch(async function () {
+        const cache = await caches.open(CACHE_NAME);
+        return await cache.match(OFFLINE_PAGES.get(url.pathname) || request, { ignoreSearch: true }) ||
+          await cache.match("./index.html") ||
+          Response.error();
+      })
     );
     return;
   }
 
   if (!PRECACHE_PATHS.has(url.pathname)) return;
   event.respondWith(
-    caches.match(request)
-      .then(function (cached) {
-        if (cached) return cached;
-        return fetch(request).then(function (response) {
-          if (response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then(function (cache) { cache.put(request, copy); });
-          }
-          return response;
-        });
-      })
+    fetch(request).catch(async function () {
+      const cache = await caches.open(CACHE_NAME);
+      return await cache.match(request, { ignoreSearch: true }) || Response.error();
+    })
   );
 });
