@@ -1,4 +1,4 @@
-const CACHE_NAME = "dg-site-v3";
+const CACHE_NAME = "dg-site-v4";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -56,7 +56,7 @@ self.addEventListener("fetch", function (event) {
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin || url.pathname === "/__login") return;
+  if (url.origin !== self.location.origin) return;
 
   if (request.mode === "navigate") {
     event.respondWith(
