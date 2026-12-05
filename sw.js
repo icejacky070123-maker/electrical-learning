@@ -1,4 +1,4 @@
-const CACHE_NAME = "dg-site-v4";
+const CACHE_NAME = "dg-site-v5";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -32,11 +32,26 @@ const OFFLINE_PAGES = new Map(PRECACHE_URLS.filter(function (path) {
 }));
 
 self.addEventListener("install", function (event) {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(function (cache) { return cache.addAll(PRECACHE_URLS); })
-      .then(function () { return self.skipWaiting(); })
-  );
+  event.waitUntil((async function () {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.addAll(PRECACHE_URLS);
+    // Cloudflare redirects .html URLs. Offline navigations cannot use a
+    // cached response that still carries the followed redirect.
+    for (const url of OFFLINE_PAGES.values()) {
+      const response = await cache.match(url);
+      if (response.redirected) {
+        const headers = new Headers(response.headers);
+        headers.delete("Content-Encoding");
+        headers.delete("Content-Length");
+        await cache.put(url, new Response(response.body, {
+          status: response.status,
+          statusText: response.statusText,
+          headers
+        }));
+      }
+    }
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener("activate", function (event) {
