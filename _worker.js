@@ -98,8 +98,11 @@ export default {
     try {
       const url = new URL(request.url);
       const secret = env.STUDY_PASSWORD;
-      if (typeof secret !== "string" || !/^[!-~]{32,128}$/.test(secret)) {
-        return textResponse("Site locked", 503);
+      if (typeof secret !== "string" || !secret) {
+        return textResponse("Site locked: access secret missing", 503);
+      }
+      if (!/^[!-~]{32,128}$/.test(secret)) {
+        return textResponse("Site locked: access secret format invalid", 503);
       }
       const key = await signingKey(secret);
       if (url.pathname === LOGIN_PATH && request.method === "POST") {
